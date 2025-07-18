@@ -61,6 +61,16 @@ file.AppendMenu(exit);
 menu.AppendMenu(file,true); // The second parameter is set to true because this menu contains submenus
 ```
 
+
+***
+
+
+What is the use of clicking on the second parameter of the event?
+
+It indicates whether synchronization is enabled. Synchronization refers to synchronizing the state of the menu item object to the state of the underlying hosted menu. If you change the status of a menu item and find no change, it's because you didn't set it to true.
+
+If there is no status change involved, please do not modify it, especially when the window is closed. The menu behind it will also be destroyed, and at this time, synchronization will cause an exception!
+
 ### Handle WndProc
 
 If you want to use the Click event, you must take this step.
